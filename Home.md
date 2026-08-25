@@ -1,1 +1,55 @@
-Welcome to the hpc_dashboard_public wiki!
+# HPC Dashboard
+
+A desktop app that shows what your HPC jobs actually used — not what you booked.
+
+Your scheduler tells you a job finished. It does not tell you that it used 37%
+of the CPU you paid for, or that 30 of your 48 cores sat idle for six hours.
+That waste is invisible unless something measures it while the job runs.
+
+## Two pieces
+
+| | |
+|---|---|
+| **[logger-rs](https://github.com/greensh16/logger-rs)** | Runs on the HPC alongside your job and records what it used. Writes plain files to shared storage. |
+| **This dashboard** | Runs on your laptop, reads those files over SFTP, and turns them into charts and recommendations. |
+
+**Nothing runs on the HPC on your behalf.** The dashboard only reads files. It
+never submits, cancels or modifies a job, and there is no service to install on
+the cluster.
+
+---
+
+## Start here
+
+| Page | |
+|---|---|
+| **[Installing](Installing)** | Download, first run, and getting past the OS security warning |
+| **[Collecting Telemetry](Collecting-Telemetry)** | The three lines your job script needs — do this first, or there is nothing to look at |
+| **[Connecting to an HPC](Connecting-to-an-HPC)** | SSH keys and setting up a profile |
+
+## Using it
+
+| Page | |
+|---|---|
+| **[Reading a Job](Reading-a-Job)** | What each tab shows and how to interpret it |
+| **[Advice and Recommendations](Advice-and-Recommendations)** | What to request next time, and why two obvious savings aren't real |
+| **[Comparing Jobs](Comparing-Jobs)** | Two runs side by side |
+
+## When something's wrong
+
+| Page | |
+|---|---|
+| **[Troubleshooting](Troubleshooting)** | Connection failures, empty job lists, missing charts |
+| **[FAQ](FAQ)** | Privacy, cost, what it does and does not do |
+
+---
+
+## The quickest possible start
+
+1. **[Install the app](Installing)** — download, open, dismiss one security warning.
+2. **[Add three lines to your job script](Collecting-Telemetry)** and submit it.
+3. **[Add a profile](Connecting-to-an-HPC)** pointing at where those logs land.
+4. Open the job and look at the **Cores** tab.
+
+Step 2 is the one people skip. Without it there are no telemetry files, and the
+dashboard will show an empty job list however correct your profile is.
