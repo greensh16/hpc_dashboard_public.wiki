@@ -11,7 +11,7 @@ That waste is invisible unless something measures it while the job runs.
 | | |
 |---|---|
 | **[logger-rs](https://github.com/greensh16/logger-rs)** | Runs on the HPC alongside your job and records what it used. Writes plain files to shared storage. |
-| **This dashboard** | Runs on your laptop, reads those files over SFTP, and turns them into charts and recommendations. |
+| **This dashboard** | Runs on your computer, reads those files over SFTP or a local mount, and turns them into charts and recommendations. |
 
 **Nothing runs on the HPC on your behalf.** The dashboard only reads files. It
 never submits, cancels or modifies a job, and there is no service to install on
@@ -24,7 +24,7 @@ the cluster.
 | Page | |
 |---|---|
 | **[Installing](Installing)** | Download, first run, and getting past the OS security warning |
-| **[Collecting Telemetry](Collecting-Telemetry)** | The three lines your job script needs — do this first, or there is nothing to look at |
+| **[Collecting Telemetry](Collecting-Telemetry)** | Add logger-rs to your job script and mark the workload to measure |
 | **[Connecting to an HPC](Connecting-to-an-HPC)** | SSH keys and setting up a profile |
 
 ## Using it
@@ -47,9 +47,9 @@ the cluster.
 ## The quickest possible start
 
 1. **[Install the app](Installing)** — download, open, dismiss one security warning.
-2. **[Add three lines to your job script](Collecting-Telemetry)** and submit it.
+2. **[Add telemetry to your job script](Collecting-Telemetry)** and submit it.
 3. **[Add a profile](Connecting-to-an-HPC)** pointing at where those logs land.
-4. Open the job and look at the **Cores** tab.
+4. In **Jobs**, choose **View charts** (or **Download for charts** first for a large log), then open the **Cores** tab.
 
 Step 2 is the one people skip. Without it there are no telemetry files, and the
 dashboard will show an empty job list however correct your profile is.

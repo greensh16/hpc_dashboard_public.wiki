@@ -12,11 +12,14 @@ and nothing else.
 
 ## What does it send anywhere?
 
-An SSH connection to the cluster you configured, using your own key, to read
-your own files. That is it.
+For an SFTP profile, the app opens an SSH connection to the cluster you
+configured to read your log files. A local-mount profile reads the mounted files
+through your computer's filesystem. On launch, the app also checks GitHub for
+an available update; installing one downloads it from the public release
+repository. Reporting an issue opens GitHub only when you choose to do so.
 
-There is no telemetry-about-the-telemetry, no analytics, no account. Profiles
-live in a file on your machine and are not synced.
+There is no usage analytics or dashboard account. Profiles and the local log
+cache are not synced by the app.
 
 ## Does it cost anything to run?
 
@@ -82,14 +85,18 @@ because you would act on it.
 
 ## Is my data private?
 
-The files stay on the HPC. The dashboard reads them over your SSH connection and
-caches an index locally, on your machine, for the Search tab. History is pruned
-after 30 days.
+The source log files stay on the HPC unless you move them yourself. The
+dashboard reads them over SFTP or from a local mount and caches log entries in
+`history.sqlite3` on your computer for charts and Search. The index is pruned
+after 30 days. In **Jobs**, you can remove a job's local cache or clear indexed
+history older than seven days; those actions do not delete remote files. JSON
+and CSV exports are written only to the location you choose.
 
 ## Why is it not signed / why does my OS warn me?
 
-Apple and Microsoft code signing require paid developer accounts. Signing is
-planned; until then see [Installing](Installing).
+The current macOS and Windows installers are not signed with platform code
+signing certificates, so the operating system may warn on first run. See
+[Installing](Installing).
 
 Note this is separate from **update** signing, which *is* in place — updates are
 verified against a key compiled into the app, so a tampered download is rejected
@@ -97,15 +104,18 @@ regardless of where it came from.
 
 ## Does it work with Slurm?
 
-Yes. `logger-rs` handles PBS and Slurm, and profiles can be set to either. The
-charging model in the Advice tab is NCI's, so cost advice is most accurate on
-Gadi; the utilisation figures are scheduler-independent.
+`logger-rs` handles PBS and Slurm logs, and a profile can be labelled for
+either scheduler. The current dashboard infers job state from file activity;
+it does not query PBS or Slurm. Utilisation figures are scheduler-independent.
+The Advice tab shows SU estimates only for recognised Gadi queues.
 
 ## Can I get the raw data out?
 
-Yes — the job view exports both JSON and CSV, in raw units, for your own
-analysis. The underlying NDJSON is also just files on the HPC that you can read
-directly.
+Yes. The job view exports JSON and CSV chart data in raw units. For a long job,
+the app may retain only recent samples, so those exports are labelled as a
+trailing window rather than a complete run. The merged Summary holds the
+whole-run totals. The original NDJSON files remain on the HPC for direct
+analysis.
 
 ## Something is wrong that is not listed here
 

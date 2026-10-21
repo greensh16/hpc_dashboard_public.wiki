@@ -1,11 +1,13 @@
 # Comparing Jobs
 
-The **Compare** tab puts two finished jobs side by side: a metrics table with the
-change between them, and an overlaid chart with a selector for CPU efficiency,
-memory, or process and thread counts.
+The **Compare** tab puts two jobs side by side: a metrics table with the change
+between them, and an overlaid chart with a selector for CPU efficiency, memory,
+or process and thread counts.
 
-Both jobs must be **finished** — the comparison reads each one's merged whole-run
-summary, which does not exist until every node has stopped.
+The pickers list every discovered job, including running jobs and jobs whose
+state is unknown. The comparison needs a **merged whole-run summary for each
+job**; a still-running job normally has no summary yet. If either summary is
+missing, the tab says which one.
 
 ## Percentages change in points
 
@@ -16,8 +18,8 @@ transformation; "+21.3 percentage points" is what actually happened. The tab
 uses points for anything already expressed as a percentage, and relative change
 only for absolute quantities like core-hours.
 
-A change from zero has no meaningful relative form, so it is reported as
-unavailable rather than as infinite improvement.
+A change from a zero baseline has no meaningful relative percentage, so the
+table shows the absolute difference instead of an infinite percentage.
 
 ## Aligned from each job's own start
 
@@ -29,15 +31,20 @@ The two series are resampled onto a shared grid. Merging their timestamps
 instead would leave each line with gaps wherever the other job happened to have
 a sample, which renders as dots rather than lines.
 
+The chart has a **Time window** menu and zoom controls. Like the job charts, its
+sample series is bounded in memory, so a very long run may show only its recent
+portion. The metrics table still uses the complete merged summaries.
+
 ## It flags, it does not rank
 
 The tab tells you what makes a pair hard to compare rather than declaring a
 winner:
 
 - different core or node counts
+- different job names
 - different queues
-- missing nodes in either run
-- a non-zero exit status
+- missing or partly reported nodes in either run
+- a non-zero or unrecorded exit status
 
 It cannot know the two runs did the same work. **A lower total may just mean
 less of it** — a job that crashed at hour two will look wonderfully cheap.

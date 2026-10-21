@@ -7,28 +7,33 @@ runs alongside your job and records what it actually used.
 Without it, a job produces no `psutil_*.log` and will never appear in the
 dashboard, however correct your profile is.
 
-## Three lines in your job script
+## Add telemetry to your job script
 
 Add the module lines, then put `telemetry_start` / `telemetry_stop` around the
 part you want measured:
 
 ```bash
-#PBS -l storage=gdata/<your-project>
+#PBS -l storage=gdata/gb02+scratch/<your-project>
 
-module use /g/data/<telemetry-project>/modules
+module use /g/data/gb02/modules
 module load logger-rs
 source logger-rs.sh
+
+export HPC_DASHBOARD_DIR="/scratch/<your-project>/$USER/dashboard"
 
 ./stage-inputs.sh          # setup — not measured
 
 telemetry_start
-    mpirun -np $PBS_NCPUS ./my_model
+    mpirun -np "$PBS_NCPUS" ./my_model
 telemetry_stop
 
 ./copy-results-back.sh     # clean-up — not measured
 ```
 
-Ask whoever administers logger-rs at your site for the exact `module use` path.
+Replace `<your-project>` with your project code. The example module lives in
+`/g/data/gb02/modules`; ask your site administrator for its path if your site
+uses a different installation. A complete PBS script is in the
+[logger-rs example](https://github.com/greensh16/logger-rs/blob/main/examples/gadi-job.pbs).
 
 ## Measure a region, not the whole script
 
@@ -73,6 +78,8 @@ quietly wrong, which is much harder to notice than a crash.
 
 Every filesystem your job touches must be listed in `-l storage=`, **including
 wherever the telemetry is written, and wherever logger-rs itself is installed**.
+The example above therefore includes both `gdata/gb02` and your scratch
+project. Add any other project storage your workload uses.
 
 Without it the filesystem simply is not mounted inside the job, and the failure
 looks like a permissions bug rather than a missing request.
@@ -84,10 +91,10 @@ leave the merge with only one node's worth.
 ## Where to write the logs
 
 Anywhere the job can write and the dashboard can read — typically somewhere
-under `/scratch`. Set it once:
+under `/scratch`. The example above sets it once:
 
 ```bash
-export HPC_DASHBOARD_DIR="/scratch/<project>/$USER/dashboard"
+export HPC_DASHBOARD_DIR="/scratch/<your-project>/$USER/dashboard"
 ```
 
 Whatever you choose, that is the path you give the dashboard as a **log

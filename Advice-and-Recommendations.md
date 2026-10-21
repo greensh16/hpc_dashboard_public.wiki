@@ -3,8 +3,9 @@
 The **Advice** tab turns a finished job's telemetry into recommendations for
 what to request next time, in prose rather than a scorecard.
 
-It is built on NCI's real charging model — which makes two obvious-sounding
-suggestions wrong, so it avoids them.
+It uses NCI's Gadi charging model for recognised Gadi queues. On an unknown or
+non-Gadi queue, the tab still shows utilisation advice but does not show an SU
+estimate.
 
 ## The charging model
 
@@ -41,11 +42,14 @@ paid for 48.
 
 ## Why the suggestions carry headroom
 
-Suggested figures include **50% headroom** above the observed peak.
+Suggested **memory and walltime** figures include **50% headroom** above the
+observed peak or duration. The core suggestion instead describes how many
+cores appeared busy; it is a starting point for a scaling test, not a promised
+safe request.
 
 Peaks are sampled. A spike shorter than the sampling interval is invisible, so
-sizing to exactly what was observed would eventually get a run OOM-killed — and
-a job that dies at hour nine costs far more than a slightly generous booking.
+sizing to exactly what was observed risks hitting a memory or walltime limit.
+A job that dies at hour nine costs far more than a slightly generous booking.
 
 ## What it checks
 
@@ -54,6 +58,7 @@ a job that dies at hour nine costs far more than a slightly generous booking.
 - **Memory** — peak against booking, and whether memory is the binding term.
 - **Walltime** — used against booked, framed as turnaround.
 - **Queue** — whether the job's profile suits the queue it ran in.
+- **Multi-node balance** — whether one node did much less work than its peers.
 
 ## What it will not do
 
@@ -69,7 +74,9 @@ that chart is usually what tells you which situation you are in.
 
 If a job ran long enough that the app is only holding a trailing window of
 samples, the advice says so rather than presenting a window as a whole-run
-average.
+average. Missing nodes, nodes that stopped early, and a non-zero or unknown
+exit status also appear as caveats; size a future run from a successful,
+complete job where possible.
 
 Whole-run *totals* on the Summary tab are unaffected — those come from the
 merged summary, which is computed from the complete stream on the HPC side.

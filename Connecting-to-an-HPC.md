@@ -94,7 +94,7 @@ live. Go to the **Settings** tab and fill in the form.
 | **Name** | Anything memorable — just the label in the dropdown. |
 | **Host** | The bare hostname, e.g. `gadi.nci.org.au`. No `https://`, no spaces; the form warns you if a URL looks pasted in. |
 | **Username** | Your cluster login. |
-| **Scheduler** | PBS for Gadi, Slurm for Setonix, or leave it inferring from file activity if unsure. |
+| **Scheduler** | PBS for Gadi, Slurm for Setonix, or leave it unset. The current app still infers running/completed state from log activity; this setting does not query the scheduler. |
 | **Log directories** | One path per line, where your `psutil_*.log` files are written — see the warning below. |
 | **Access method** | `SFTP` connects directly over SSH with a key path and optional port. `Local mount` is for a filesystem already mounted locally, e.g. via `sshfs`. |
 
@@ -106,10 +106,9 @@ live. Go to the **Settings** tab and fill in the form.
 - For **Local mount**, these must be the path as it appears *under your local
   mount point*, not the remote HPC path.
 
-The app does not join the remote path onto the mount point for you, so a
-remote-style path on a local-mount profile looks for a folder that does not
-exist locally and quietly finds nothing. This is the single most common cause of
-an otherwise-working local-mount profile showing no jobs.
+The app does not join the remote path onto the mount point for you. A
+remote-style path on a local-mount profile points at the wrong local directory
+and can produce a missing-path warning or no jobs.
 
 ### Test before saving
 
@@ -117,5 +116,5 @@ Click **Test connection** first. It tries the connection with whatever is
 currently in the form — including an unsaved draft — so you find out it is wrong
 before it is written to disk. Then **Save profile**.
 
-Profiles are stored in `config/profiles.toml` on your machine, not synced
-anywhere.
+Profiles are stored in `profiles.toml` in the app's local data directory, not
+synced anywhere.

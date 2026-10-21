@@ -58,7 +58,7 @@ actually live, or there are no `psutil_*.log` files there yet.
   as paths *under the local mount point*, not remote-style HPC paths. See
   [the log directory trap](Connecting-to-an-HPC#the-log-directory-trap).
 - For **Local mount** profiles, confirm the mount is actually attached. A stale
-  or unmounted path looks exactly like an empty directory to the app.
+  or unmounted path can produce a missing-directory warning or an empty list.
 
 ## A job shows no Summary, Advice or Compare entry
 
@@ -67,8 +67,9 @@ stopped.
 
 - A running job does not have one yet. The view picks it up on its own when the
   job ends.
-- A job logged without `logger-rs.sh` — for instance by starting the binary by
-  hand — has per-node logs but no merged summary, so it never gains one.
+- A job logged without the sourced `logger-rs.sh` wrapper — for instance by
+  starting the binary by hand — has per-node logs but may have no merged
+  summary. The wrapper's `telemetry_stop` (or its exit trap) runs the merge.
 - If the job finished and the summary never appeared, check the job's PBS output
   for a merge error. The per-node summaries are still on disk and can be merged
   after the fact.
@@ -121,15 +122,26 @@ Expected, not a bug. Before reusing a connection the app pings it, and
 transparently reconnects if the old one has gone stale — after your machine
 slept, or a VPN dropped. Nothing to do.
 
+## A download stops or fails
+
+Use **Retry download** or **Continue download** in **Jobs**. Completed cache
+progress is kept, so you do not need to start every node log again. You can
+also choose **View charts** to stream a job directly when no download is
+running. If the app reports a changed remote log, reopen the charts so it can
+replay that file safely.
+
 ## Charts look like they stopped updating
 
-Check **Sample age** on the Nodes tab. If it is climbing, the logger has stopped
-writing — either the job ended, or its logger died. A stale-sample warning
-appears once it passes 30 seconds on a job believed to be running.
+Check **Last Sample** on the Nodes tab. If it is climbing, the logger may have
+stopped writing, the job may have ended, or the connection to the filesystem
+may be interrupted. A stale-sample warning appears after 30 seconds on a job
+believed to be running. The app shows reconnection attempts separately.
 
 ## The app will not open (macOS/Windows)
 
-The builds are not yet code-signed. See [Installing](Installing#macos-cannot-be-opened-because-the-developer-cannot-be-verified).
+The builds are not yet signed by Apple or Microsoft. The macOS warning can also
+say the app is damaged. See
+[Installing](Installing#macos-cannot-be-opened-because-the-developer-cannot-be-verified).
 
 ## Update check failed
 

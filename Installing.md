@@ -9,15 +9,17 @@ Download the build for your platform from the
 | Windows | `.msi` |
 | Linux | `.AppImage` |
 
-There is nothing to install on the HPC itself, and no account to create.
+The desktop dashboard needs no cluster-side service or dashboard account.
+`logger-rs` must be available on the HPC as a module or executable so your own
+job can record telemetry; see [Collecting Telemetry](Collecting-Telemetry).
 
 ---
 
 ## macOS: "cannot be opened because the developer cannot be verified"
 
-The macOS builds are **not yet signed with an Apple Developer ID**, so Gatekeeper
-blocks them on first open. This is expected, and says nothing about the app —
-only that it has not been through Apple's paid notarisation.
+The current macOS build is **not yet signed with an Apple Developer ID**, so
+Gatekeeper may block it or report that the app is damaged on first open. This is
+an Apple signing and notarisation warning, not a diagnosis of the download.
 
 Either:
 
@@ -27,12 +29,11 @@ choose *Open*, then *Open* again in the dialog. macOS remembers the decision.
 **Or clear the quarantine flag:**
 
 ```bash
-xattr -cr "/Applications/HPC Dashboard.app"
+xattr -dr com.apple.quarantine "/Applications/HPC Dashboard Local.app"
 ```
 
-If you would rather not do either, that is a reasonable position — signing is
-planned, and until then the source is available to anyone at the Centre who
-wants to build it themselves.
+Only run that command for the app you downloaded from the project's official
+[release page](https://github.com/greensh16/hpc_dashboard_public/releases/latest).
 
 ## Windows: SmartScreen warning
 
@@ -62,10 +63,11 @@ You can always download a release manually instead.
 
 ## Where your settings live
 
-Profiles are stored in `config/profiles.toml` inside the app's own data
-directory on your machine. Nothing is synced anywhere, and nothing is sent
-anywhere except the SSH connection you configure. See the [FAQ](FAQ) for what
-the app does and does not transmit.
+Profiles are stored in `profiles.toml` in the app's data directory on your
+machine, alongside the local `history.sqlite3` cache. On macOS, the data
+directory is under `~/Library/Application Support/`. Profiles and telemetry
+are not synced. The app also contacts GitHub to check for updates; see the
+[FAQ](FAQ) for details.
 
 ## Uninstalling
 

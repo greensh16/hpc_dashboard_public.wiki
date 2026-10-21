@@ -3,18 +3,41 @@
 Pick a job in **Jobs** and click **View charts**. A multi-node job appears as one
 row, not one per node — the per-node files are folded together for you.
 
+For a large job, **Download for charts** fills the local chart cache first and
+shows progress for each node log. You can also open live charts directly.
+Downloads are queued, with up to two node logs transferring at once. **Cancel
+download** keeps completed progress so you can continue later. The **Jobs** list
+shows local cache usage and lets you remove a job's cached data or clear history
+older than seven days; neither action deletes files on the cluster.
+
 ## The tabs
 
 | Tab | What it shows |
 |---|---|
-| **Summary** | Whole-run totals, exact rather than sampled. Written once the job ends, so it appears on its own for a job you are watching live. |
+| **Summary** | Whole-run totals from the merged summary, including page faults. It appears after the job ends. **Swap (peak seen)** is the exception: it comes from samples currently retained by the app. |
 | **Nodes** | Per-node CPU efficiency over time. Shown for single-node jobs too, where it is still the clearest view of that node. |
 | **Cores** | Average utilisation of each core, busiest first. |
 | **Network** / **Disk** | Throughput, as genuine per-second rates. |
 | **GPU** | One panel per node, with a card and charts per GPU. |
-| **System** | Process, thread and file-descriptor counts. |
 | **Advice** | What to request next time, in prose. See [Advice and Recommendations](Advice-and-Recommendations). |
 | **Search** | Full-text over the indexed log history. |
+
+The job opens on **Nodes**. The earlier **System** tab is no longer present;
+process and thread counts remain available in the **Compare** chart selector.
+
+## Time windows and exports
+
+Each time graph has its own **Time window** menu: full range, a recent preset,
+or a custom start and end. **Zoom in** and **Zoom out** adjust that graph's
+window. The **Cores** bars recalculate their averages for the selected window.
+Live chart cards and exports use all *retained* samples, independent of the
+graph window.
+
+**Export JSON** and **Export CSV** save chart data through a file picker. A
+long-running job may exceed the app's in-memory sample limit. In that case the
+export contains only the trailing window and its filename includes
+`trailing-window`; the JSON also records that the series is partial. The
+merged **Summary** remains the source for whole-run totals.
 
 ## Start with Cores
 
@@ -27,7 +50,8 @@ help.
 
 The bar chart sorts busiest first, so the shape tells you which you have. A
 cliff means cores were booked and not used. A flat line near the average means
-the work was spread but never saturated anything.
+the work was spread but never saturated anything. Check the selected time
+window before using that shape to plan the next run.
 
 Per-core data comes from cgroup v1 accounting. On a system using the cgroup v2
 unified hierarchy this view is unavailable — v2 exposes only a total — and the
@@ -60,8 +84,11 @@ in GB when it is not.
 samples. Early in a job that just means a logger has not started yet; later it
 means one has stopped, and the totals understate the job.
 
-**Sample age** is the liveness signal for a single-node job, where "nodes
-reporting" is always 1/1 by definition even after the logger has died.
+**Last Sample** is the liveness signal for a single-node job, where the node
+count alone cannot show that the logger stopped. A warning appears after 30
+seconds without a new sample while the job is believed to be running. A
+connection interruption can also freeze charts; the app shows reconnection
+attempts and resumes when it can read the files again.
 
 ## Rates and gaps
 
