@@ -7,10 +7,15 @@
 - [Collecting Telemetry](Collecting-Telemetry)
 - [Connecting to an HPC](Connecting-to-an-HPC)
 
-**Using it**
+**Understanding runs**
 - [Reading a Job](Reading-a-Job)
 - [Advice and Recommendations](Advice-and-Recommendations)
 - [Comparing Jobs](Comparing-Jobs)
+- [Run Explorer](Run-Explorer)
+
+**v0.9.0 preview**
+- [Gadi Status and Budgets](Gadi-Status-and-Budgets)
+- [Interactive Jobs and Jupyter](Interactive-Jobs-and-Jupyter)
 
 **Help**
 - [Troubleshooting](Troubleshooting)

@@ -1,55 +1,49 @@
 # HPC Dashboard
 
-A desktop app that shows what your HPC jobs actually used — not what you booked.
+A desktop app for reading what an HPC job actually used, following a live run, and planning the next one. The dashboard runs on your computer and reads [logger-rs](https://github.com/greensh16/logger-rs) telemetry over SFTP or a local mount.
 
-Your scheduler tells you a job finished. It does not tell you that it used 37%
-of the CPU you paid for, or that 30 of your 48 cores sat idle for six hours.
-That waste is invisible unless something measures it while the job runs.
+> **Release status:** The current public dashboard download is v0.7.1. The source has a v0.9.0 release candidate in preparation. Pages labelled **Release preview** describe its new interface and features; they are not yet in the public download.
 
 ## Two pieces
 
-| | |
+| Tool | Role |
 |---|---|
-| **[logger-rs](https://github.com/greensh16/logger-rs)** | Runs on the HPC alongside your job and records what it used. Writes plain files to shared storage. |
-| **This dashboard** | Runs on your computer, reads those files over SFTP or a local mount, and turns them into charts and recommendations. |
+| **[logger-rs](https://github.com/greensh16/logger-rs)** | Runs alongside your HPC job, records resource use, and writes plain files to shared storage. |
+| **HPC Dashboard** | Reads those files on your device and turns them into charts, whole-run summaries, comparison views, and resource advice. |
 
-**Nothing runs on the HPC on your behalf.** The dashboard only reads files. It
-never submits, cancels or modifies a job, and there is no service to install on
-the cluster.
-
----
+The upcoming desktop build also adds optional SSH shells, interactive PBS/Slurm job requests, managed Jupyter sessions, Gadi project accounting, and a budget planner. These actions are initiated by you through your saved SSH profile. No persistent dashboard service or database is installed on the cluster.
 
 ## Start here
 
-| Page | |
+| Page | What it covers |
 |---|---|
-| **[Installing](Installing)** | Download, first run, and getting past the OS security warning |
-| **[Collecting Telemetry](Collecting-Telemetry)** | Add logger-rs to your job script and mark the workload to measure |
-| **[Connecting to an HPC](Connecting-to-an-HPC)** | SSH keys and setting up a profile |
+| **[Installing](Installing)** | Downloads, first run, and release availability |
+| **[Collecting Telemetry](Collecting-Telemetry)** | Add logger-rs to a job script |
+| **[Connecting to an HPC](Connecting-to-an-HPC)** | SSH keys and connection profiles |
 
-## Using it
+## Understand a run
 
-| Page | |
+| Page | What it covers |
 |---|---|
-| **[Reading a Job](Reading-a-Job)** | What each tab shows and how to interpret it |
-| **[Advice and Recommendations](Advice-and-Recommendations)** | What to request next time, and why two obvious savings aren't real |
-| **[Comparing Jobs](Comparing-Jobs)** | Two runs side by side |
+| **[Reading a Job](Reading-a-Job)** | Charts, summaries, and their limits |
+| **[Advice and Recommendations](Advice-and-Recommendations)** | How to interpret resource guidance |
+| **[Comparing Jobs](Comparing-Jobs)** | Side-by-side summaries and trends |
+| **[Run Explorer](Run-Explorer)** | Filter finished runs, pin a baseline, and trace a GitHub commit (v0.9.0 preview) |
 
-## When something's wrong
+## Use the upcoming workflow
 
-| Page | |
+| Page | What it covers |
 |---|---|
-| **[Troubleshooting](Troubleshooting)** | Connection failures, empty job lists, missing charts |
-| **[FAQ](FAQ)** | Privacy, cost, what it does and does not do |
+| **[Gadi Status and Budgets](Gadi-Status-and-Budgets)** | PBS jobs, project accounting, and quarter planning (v0.9.0 preview) |
+| **[Interactive Jobs and Jupyter](Interactive-Jobs-and-Jupyter)** | SSH shells, compute allocations, and notebooks (v0.9.0 preview) |
 
----
+For connection failures, missing charts, and common questions, see [Troubleshooting](Troubleshooting) and [FAQ](FAQ).
 
-## The quickest possible start
+## Quick start for telemetry
 
-1. **[Install the app](Installing)** — download, open, dismiss one security warning.
-2. **[Add telemetry to your job script](Collecting-Telemetry)** and submit it.
-3. **[Add a profile](Connecting-to-an-HPC)** pointing at where those logs land.
-4. In **Jobs**, choose **View charts** (or **Download for charts** first for a large log), then open the **Cores** tab.
+1. [Install the current app](Installing).
+2. [Add telemetry](Collecting-Telemetry) to a job script and submit it.
+3. [Add a profile](Connecting-to-an-HPC) pointing at the resulting logs.
+4. In **Jobs**, choose **View charts** (or **Download for charts** for a large log), then inspect **Charts → CPU**. The current v0.7.1 build calls the per-core view **Cores**.
 
-Step 2 is the one people skip. Without it there are no telemetry files, and the
-dashboard will show an empty job list however correct your profile is.
+Without logger-rs files, the dashboard has no job telemetry to chart. The upcoming Gadi status and Interactive views can still query the cluster through SSH.

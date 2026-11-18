@@ -1,10 +1,12 @@
 # Comparing Jobs
 
-The **Compare** tab puts two jobs side by side: a metrics table with the change
+> **Release preview:** In the upcoming v0.9.0 interface, open **Jobs → Compare**. The current v0.7.1 build has Compare in the main navigation.
+
+The **Compare** view puts two jobs side by side: a metrics table with the change
 between them, and an overlaid chart with a selector for CPU efficiency, memory,
 or process and thread counts.
 
-The pickers list every discovered job, including running jobs and jobs whose
+You can choose jobs in Compare or select a candidate beside a pinned baseline in [Run Explorer](Run-Explorer). The pickers list every discovered job, including running jobs and jobs whose
 state is unknown. The comparison needs a **merged whole-run summary for each
 job**; a still-running job normally has no summary yet. If either summary is
 missing, the tab says which one.

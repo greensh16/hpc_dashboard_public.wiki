@@ -68,6 +68,10 @@ Same idea, different host. You will need an active Pawsey account first.
 Either way, the dashboard only ever needs a **path** to your private key file —
 it is stored as a path in your profile, never the key contents.
 
+### iPad development preview
+
+On iPad, **Settings → Connections** can generate an encrypted SSH key on the device or import an existing private key from Files. For a new key, enter the cluster host and username, use a passphrase of at least 12 characters, inspect and independently verify the server fingerprint, then register the public key using your HPC account password. If password login is unavailable, copy the public key and register it through the cluster's own portal or terminal. Test the connection before saving. Local mounts are unavailable on iPad. The iPad build is not yet a public download.
+
 ### Passphrase-protected keys
 
 Supported. If the key is encrypted and not already unlocked in your SSH agent,
@@ -87,14 +91,14 @@ worth checking with your system administrators before removing the old entry.
 ## Adding a profile
 
 A profile is one HPC connection: cluster, login details, and where your job logs
-live. Go to the **Settings** tab and fill in the form.
+live. In the upcoming v0.9.0 interface, open **Settings → Connections** and fill in the form. In v0.7.1, open **Settings** directly.
 
 | Field | What goes in it |
 |---|---|
 | **Name** | Anything memorable — just the label in the dropdown. |
 | **Host** | The bare hostname, e.g. `gadi.nci.org.au`. No `https://`, no spaces; the form warns you if a URL looks pasted in. |
 | **Username** | Your cluster login. |
-| **Scheduler** | PBS for Gadi, Slurm for Setonix, or leave it unset. The current app still infers running/completed state from log activity; this setting does not query the scheduler. |
+| **Scheduler** | PBS for Gadi or Slurm for Setonix. The telemetry job list infers state from file activity; the upcoming Interactive and Gadi status views can also query scheduler state through SSH. |
 | **Log directories** | One path per line, where your `psutil_*.log` files are written — see the warning below. |
 | **Access method** | `SFTP` connects directly over SSH with a key path and optional port. `Local mount` is for a filesystem already mounted locally, e.g. via `sshfs`. |
 

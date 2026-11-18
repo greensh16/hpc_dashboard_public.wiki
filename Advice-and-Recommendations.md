@@ -1,5 +1,7 @@
 # Advice and Recommendations
 
+> **Release preview:** The upcoming v0.9.0 interface groups Advice under **Charts** and links findings to the measurements behind them. In v0.7.1, open Advice from the job chart tabs.
+
 The **Advice** tab turns a finished job's telemetry into recommendations for
 what to request next time, in prose rather than a scorecard.
 
@@ -67,7 +69,7 @@ were busy; it cannot see whether that is because the code does not scale, the
 problem was too small to spread, or a rank crashed early. Those have different
 fixes and the telemetry does not distinguish them.
 
-Use the [Cores tab](Reading-a-Job#start-with-cores) alongside it — the shape of
+Use the [CPU view](Reading-a-Job#start-with-cpu) alongside it — the shape of
 that chart is usually what tells you which situation you are in.
 
 ## Partial data

@@ -2,13 +2,9 @@
 
 ## Does anything run on the HPC on my behalf?
 
-No. The dashboard **only reads files**. It never submits, cancels or modifies a
-job, and there is no service or daemon to install on the cluster.
+The current v0.7.1 dashboard reads telemetry files and does not submit jobs. In the upcoming v0.9.0 build, **Interactive** can open SSH shells, submit and end PBS/Slurm jobs at your request, and launch managed Jupyter on a compute node. **Gadi status** can query PBS jobs and NCI project accounting. There is still no persistent dashboard service or database to install on the cluster.
 
-The one thing that runs on the HPC is
-[logger-rs](https://github.com/greensh16/logger-rs), and it runs because *you*
-put it in your own job script, inside your own job's allocation. It writes files
-and nothing else.
+[logger-rs](https://github.com/greensh16/logger-rs) runs only when you put it in your job script; it writes the telemetry files used by Charts.
 
 ## What does it send anywhere?
 
@@ -18,8 +14,7 @@ through your computer's filesystem. On launch, the app also checks GitHub for
 an available update; installing one downloads it from the public release
 repository. Reporting an issue opens GitHub only when you choose to do so.
 
-There is no usage analytics or dashboard account. Profiles and the local log
-cache are not synced by the app.
+The upcoming Interactive features also send the commands you choose through SSH to the selected cluster. Managed Jupyter keeps connection details in your HPC home directory; notebook tokens are not synced by the app. Optional GitHub source links open GitHub only when you select them. There is no usage analytics or dashboard account. Profiles and the local log cache are not synced by the app.
 
 ## Does it cost anything to run?
 
@@ -69,7 +64,7 @@ Three common reasons, in rough order of likelihood:
 1. **Data staging got measured.** Move it outside `telemetry_start` /
    `telemetry_stop`.
 2. **You booked more cores than the work spreads across.** The
-   [Cores tab](Reading-a-Job#start-with-cores) tells you which — a cliff means
+   [CPU view](Reading-a-Job#start-with-cpu) tells you which — a cliff means
    over-booking, a flat line means it spread but never saturated.
 3. **On Gadi, `NCPUS` is per chunk**, not for the whole allocation. A job that
    booked more than it can use will report low efficiency honestly.
@@ -105,8 +100,7 @@ regardless of where it came from.
 ## Does it work with Slurm?
 
 `logger-rs` handles PBS and Slurm logs, and a profile can be labelled for
-either scheduler. The current dashboard infers job state from file activity;
-it does not query PBS or Slurm. Utilisation figures are scheduler-independent.
+either scheduler. The telemetry job list infers job state from file activity. In the upcoming build, Interactive can query its submitted PBS/Slurm jobs through SSH, and Gadi status queries PBS and NCI accounting. Utilisation figures are scheduler-independent.
 The Advice tab shows SU estimates only for recognised Gadi queues.
 
 ## Can I get the raw data out?

@@ -1,11 +1,11 @@
 # Collecting Telemetry
 
-**Do this first.** The dashboard only reads files — something has to write them.
+**Do this first for charts.** The Charts view reads telemetry files — something has to write them.
 That something is [logger-rs](https://github.com/greensh16/logger-rs), which
 runs alongside your job and records what it actually used.
 
-Without it, a job produces no `psutil_*.log` and will never appear in the
-dashboard, however correct your profile is.
+Without it, a job produces no `psutil_*.log` and will not appear in the
+telemetry job list or charts, however correct your profile is.
 
 ## Add telemetry to your job script
 

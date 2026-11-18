@@ -110,9 +110,9 @@ It is reported as absent rather than filled in with the numbers the counters
 have nothing to do with your job. `logger-rs --check` tells you this before you
 submit.
 
-## The Cores tab says there is no per-core breakdown
+## The CPU view says there is no per-CPU breakdown
 
-The cgroup v2 unified hierarchy does not expose per-CPU accounting at all — only
+The current v0.7.1 build calls this view **Cores**. The cgroup v2 unified hierarchy does not expose per-CPU accounting at all — only
 a total. This view is available only for jobs recorded under cgroup v1, which is
 what Gadi uses today.
 

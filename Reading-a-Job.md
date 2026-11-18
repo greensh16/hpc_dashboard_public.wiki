@@ -1,6 +1,8 @@
 # Reading a Job
 
-Pick a job in **Jobs** and click **View charts**. A multi-node job appears as one
+> **Release preview:** The navigation and CPU detail below describe the upcoming v0.9.0 build. In the current v0.7.1 download, the per-CPU view is named **Cores**.
+
+Pick a job in **Jobs → Job list** and select **View charts**. The new build opens the result in the separate **Charts** view. A multi-node job appears as one
 row, not one per node — the per-node files are folded together for you.
 
 For a large job, **Download for charts** fills the local chart cache first and
@@ -16,20 +18,19 @@ older than seven days; neither action deletes files on the cluster.
 |---|---|
 | **Summary** | Whole-run totals from the merged summary, including page faults. It appears after the job ends. **Swap (peak seen)** is the exception: it comes from samples currently retained by the app. |
 | **Nodes** | Per-node CPU efficiency over time. Shown for single-node jobs too, where it is still the clearest view of that node. |
-| **Cores** | Average utilisation of each core, busiest first. |
+| **CPU** | Per-CPU average and peak use, busy and idle share, sample coverage, and a time series for a selected CPU. |
 | **Network** / **Disk** | Throughput, as genuine per-second rates. |
 | **GPU** | One panel per node, with a card and charts per GPU. |
 | **Advice** | What to request next time, in prose. See [Advice and Recommendations](Advice-and-Recommendations). |
 | **Search** | Full-text over the indexed log history. |
 
-The job opens on **Nodes**. The earlier **System** tab is no longer present;
-process and thread counts remain available in the **Compare** chart selector.
+The Charts view groups Summary, Nodes, CPU, Network, Disk, GPU, Advice, and Search. **Compare** is under **Jobs → Compare**. Process and thread counts remain available in its chart selector.
 
 ## Time windows and exports
 
 Each time graph has its own **Time window** menu: full range, a recent preset,
 or a custom start and end. **Zoom in** and **Zoom out** adjust that graph's
-window. The **Cores** bars recalculate their averages for the selected window.
+window. CPU detail recalculates its averages for the selected window.
 Live chart cards and exports use all *retained* samples, independent of the
 graph window.
 
@@ -39,7 +40,7 @@ export contains only the trailing window and its filename includes
 `trailing-window`; the JSON also records that the series is partial. The
 merged **Summary** remains the source for whole-run totals.
 
-## Start with Cores
+## Start with CPU
 
 This is the one question a job-level average cannot answer.
 
@@ -48,7 +49,7 @@ This is the one question a job-level average cannot answer.
 fewer cores, the second says your code is not scaling and fewer cores would not
 help.
 
-The bar chart sorts busiest first, so the shape tells you which you have. A
+The CPU detail shows each booked CPU, its average and peak use, the share of busy and idle readings, and sample coverage. Select a CPU to inspect its time series. A
 cliff means cores were booked and not used. A flat line near the average means
 the work was spread but never saturated anything. Check the selected time
 window before using that shape to plan the next run.
