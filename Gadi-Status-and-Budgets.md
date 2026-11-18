@@ -1,7 +1,5 @@
 # Gadi Status and Budgets
 
-> **Release preview:** This page describes the dashboard's upcoming v0.9.0 build. The public download is still v0.7.1 until the new release is published.
-
 **Gadi status** uses an SSH profile to inspect PBS jobs, queue load, and NCI project accounting. It works without logger-rs files. Add a Gadi **SFTP** profile in **Settings → Connections** first; a local-mount profile cannot run these SSH commands.
 
 ## Jobs and queue load

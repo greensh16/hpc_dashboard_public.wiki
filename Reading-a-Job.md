@@ -1,7 +1,5 @@
 # Reading a Job
 
-> **Release preview:** The navigation and CPU detail below describe the upcoming v0.9.0 build. In the current v0.7.1 download, the per-CPU view is named **Cores**.
-
 Pick a job in **Jobs → Job list** and select **View charts**. The new build opens the result in the separate **Charts** view. A multi-node job appears as one
 row, not one per node — the per-node files are folded together for you.
 

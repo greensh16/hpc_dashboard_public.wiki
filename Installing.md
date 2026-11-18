@@ -1,9 +1,7 @@
 # Installing
 
-Download the current public build (v0.7.1) for your platform from the
+Download v0.9.0 for your platform from the
 [latest release](https://github.com/greensh16/hpc_dashboard_public/releases/latest).
-
-> **Release preview:** The v0.9.0 features documented here are in preparation and are not yet in the public download. The release page is the source of truth when the new build is published.
 
 | Platform | File |
 |---|---|
@@ -11,7 +9,7 @@ Download the current public build (v0.7.1) for your platform from the
 | Windows | `.msi` |
 | Linux | `.AppImage` or `.deb` |
 
-The iPadOS target is a development preview and is **not** offered through the public release download yet. Its on-device SSH key setup and Gadi Status Home Screen widget are described below only for people testing that build.
+The iPadOS target remains a development preview and is **not** included in the v0.9.0 public download. Its on-device SSH key setup and Gadi Status Home Screen widget are documented for people testing that build.
 
 The desktop dashboard needs no cluster-side service or dashboard account.
 `logger-rs` must be available on the HPC as a module or executable so your own

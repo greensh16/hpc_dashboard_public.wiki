@@ -112,7 +112,7 @@ submit.
 
 ## The CPU view says there is no per-CPU breakdown
 
-The current v0.7.1 build calls this view **Cores**. The cgroup v2 unified hierarchy does not expose per-CPU accounting at all — only
+The cgroup v2 unified hierarchy does not expose per-CPU accounting at all — only
 a total. This view is available only for jobs recorded under cgroup v1, which is
 what Gadi uses today.
 

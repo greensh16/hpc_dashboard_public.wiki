@@ -91,14 +91,14 @@ worth checking with your system administrators before removing the old entry.
 ## Adding a profile
 
 A profile is one HPC connection: cluster, login details, and where your job logs
-live. In the upcoming v0.9.0 interface, open **Settings → Connections** and fill in the form. In v0.7.1, open **Settings** directly.
+live. Open **Settings → Connections** and fill in the form.
 
 | Field | What goes in it |
 |---|---|
 | **Name** | Anything memorable — just the label in the dropdown. |
 | **Host** | The bare hostname, e.g. `gadi.nci.org.au`. No `https://`, no spaces; the form warns you if a URL looks pasted in. |
 | **Username** | Your cluster login. |
-| **Scheduler** | PBS for Gadi or Slurm for Setonix. The telemetry job list infers state from file activity; the upcoming Interactive and Gadi status views can also query scheduler state through SSH. |
+| **Scheduler** | PBS for Gadi or Slurm for Setonix. The telemetry job list infers state from file activity; Interactive and Gadi status can also query scheduler state through SSH. |
 | **Log directories** | One path per line, where your `psutil_*.log` files are written — see the warning below. |
 | **Access method** | `SFTP` connects directly over SSH with a key path and optional port. `Local mount` is for a filesystem already mounted locally, e.g. via `sshfs`. |
 

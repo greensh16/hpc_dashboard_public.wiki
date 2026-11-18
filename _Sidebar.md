@@ -13,7 +13,7 @@
 - [Comparing Jobs](Comparing-Jobs)
 - [Run Explorer](Run-Explorer)
 
-**v0.9.0 preview**
+**Working with the cluster**
 - [Gadi Status and Budgets](Gadi-Status-and-Budgets)
 - [Interactive Jobs and Jupyter](Interactive-Jobs-and-Jupyter)
 

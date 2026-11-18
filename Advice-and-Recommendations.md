@@ -1,6 +1,6 @@
 # Advice and Recommendations
 
-> **Release preview:** The upcoming v0.9.0 interface groups Advice under **Charts** and links findings to the measurements behind them. In v0.7.1, open Advice from the job chart tabs.
+Open **Charts → Advice** to see findings linked to the measurements behind them.
 
 The **Advice** tab turns a finished job's telemetry into recommendations for
 what to request next time, in prose rather than a scorecard.

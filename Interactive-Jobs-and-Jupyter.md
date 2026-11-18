@@ -1,7 +1,5 @@
 # Interactive Jobs and Jupyter
 
-> **Release preview:** This page describes the dashboard's upcoming v0.9.0 build. The public download is still v0.7.1 until the new release is published.
-
 Open **Interactive** to use a remote shell, request an interactive allocation, or launch JupyterLab on a compute node. These actions use the SSH credentials in a saved **SFTP** profile. They can submit and end jobs, so review the displayed resource request and your cluster's limits before confirming it.
 
 ## Shell and second shell

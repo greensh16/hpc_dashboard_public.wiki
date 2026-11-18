@@ -1,7 +1,5 @@
 # Run Explorer
 
-> **Release preview:** This page describes the dashboard's upcoming v0.9.0 build. The public download is still v0.7.1 until the new release is published.
-
 Open **Jobs → Run explorer** and choose an HPC profile. The explorer reads each job's small merged summary, so you can survey finished runs without downloading their full telemetry logs. Select **Refresh runs** to rescan.
 
 ## Find a useful run

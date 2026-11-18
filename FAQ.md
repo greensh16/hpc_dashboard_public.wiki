@@ -2,7 +2,7 @@
 
 ## Does anything run on the HPC on my behalf?
 
-The current v0.7.1 dashboard reads telemetry files and does not submit jobs. In the upcoming v0.9.0 build, **Interactive** can open SSH shells, submit and end PBS/Slurm jobs at your request, and launch managed Jupyter on a compute node. **Gadi status** can query PBS jobs and NCI project accounting. There is still no persistent dashboard service or database to install on the cluster.
+The dashboard reads telemetry files. **Interactive** can also open SSH shells, submit and end PBS/Slurm jobs at your request, and launch managed Jupyter on a compute node. **Gadi status** can query PBS jobs and NCI project accounting. There is still no persistent dashboard service or database to install on the cluster.
 
 [logger-rs](https://github.com/greensh16/logger-rs) runs only when you put it in your job script; it writes the telemetry files used by Charts.
 
@@ -14,7 +14,7 @@ through your computer's filesystem. On launch, the app also checks GitHub for
 an available update; installing one downloads it from the public release
 repository. Reporting an issue opens GitHub only when you choose to do so.
 
-The upcoming Interactive features also send the commands you choose through SSH to the selected cluster. Managed Jupyter keeps connection details in your HPC home directory; notebook tokens are not synced by the app. Optional GitHub source links open GitHub only when you select them. There is no usage analytics or dashboard account. Profiles and the local log cache are not synced by the app.
+Interactive sends the commands you choose through SSH to the selected cluster. Managed Jupyter keeps connection details in your HPC home directory; notebook tokens are not synced by the app. Optional GitHub source links open GitHub only when you select them. There is no usage analytics or dashboard account. Profiles and the local log cache are not synced by the app.
 
 ## Does it cost anything to run?
 
@@ -100,7 +100,7 @@ regardless of where it came from.
 ## Does it work with Slurm?
 
 `logger-rs` handles PBS and Slurm logs, and a profile can be labelled for
-either scheduler. The telemetry job list infers job state from file activity. In the upcoming build, Interactive can query its submitted PBS/Slurm jobs through SSH, and Gadi status queries PBS and NCI accounting. Utilisation figures are scheduler-independent.
+either scheduler. The telemetry job list infers job state from file activity. Interactive can query its submitted PBS/Slurm jobs through SSH, and Gadi status queries PBS and NCI accounting. Utilisation figures are scheduler-independent.
 The Advice tab shows SU estimates only for recognised Gadi queues.
 
 ## Can I get the raw data out?

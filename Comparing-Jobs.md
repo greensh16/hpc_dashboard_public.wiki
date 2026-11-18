@@ -1,6 +1,6 @@
 # Comparing Jobs
 
-> **Release preview:** In the upcoming v0.9.0 interface, open **Jobs → Compare**. The current v0.7.1 build has Compare in the main navigation.
+Open **Jobs → Compare** to compare two runs.
 
 The **Compare** view puts two jobs side by side: a metrics table with the change
 between them, and an overlaid chart with a selector for CPU efficiency, memory,
